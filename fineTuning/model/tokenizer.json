@@ -1,0 +1,37 @@
+{
+  "model": {
+    "type": "BPE",
+    "vocab": {
+      "!": 0,
+      "\"": 1,
+      "#": 2,
+      "$": 3,
+      "%": 4
+    },
+    "merges": [
+      ["!", "!"],
+      ["\"", "\""]
+    ]
+  },
+  "added_tokens_decoder": {
+    "<|endoftext|>": 50256
+  },
+  "normalizer": {
+    "type": "NFKC"
+  },
+  "pre_tokenizer": {
+    "type": "WhitespaceSplit"
+  },
+  "post_processor": {
+    "type": "TemplateProcessing",
+    "single": "! $A:1 !",
+    "pair": "! $A:1 ! $B:1 !",
+    "special_tokens": [
+      {"id": 50256, "token": "<|endoftext|>"}
+    ]
+  },
+  "decoder": {
+    "type": "BPE",
+    "suffix": " "
+  }
+}
